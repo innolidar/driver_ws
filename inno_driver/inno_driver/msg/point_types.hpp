@@ -1,5 +1,5 @@
 #pragma once
-
+#include <vector>
 // PointT 
 struct Point
 {

@@ -11,6 +11,7 @@ enum class LidarType:int
     FW192SB=0x21,
     FW192A=0x30,
     IFW192S=0x40,
+    MECH_M4=0x50
 };
 
 enum class InputType:int
@@ -28,7 +29,8 @@ inline size_t GetLidarList(const LidarType** types)
     LidarType::FW192SA,
     LidarType::FW192SB,
     LidarType::FW192A,
-    LidarType::IFW192S
+    LidarType::IFW192S,
+    LidarType::MECH_M4
   };
 
   if (types) 
@@ -54,6 +56,8 @@ inline size_t GetLaserNum(LidarType type)
       return 192;
     case LidarType::IFW192S:
       return 192;
+    case LidarType::MECH_M4:
+      return 520;
     default:
       return 1;
   }
@@ -82,6 +86,9 @@ inline std::string LidarTypeToStr(const LidarType& type)
       break;
     case LidarType::IFW192S:
       str= "IFW192S";
+      break;
+    case LidarType::MECH_M4:
+      str= "MECH_M4";
       break;
     default:
       str = "ERROR";
@@ -133,6 +140,10 @@ inline LidarType StrToLidarType(const std::string& type)
   else if (type == "IFW192S")
   {
     return LidarType::IFW192S;
+  }
+  else if(type == "MECH_M4")
+  {
+    return LidarType::MECH_M4;
   }
   else
   {
